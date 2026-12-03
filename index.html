@@ -1,0 +1,253 @@
+<!DOCTYPE html><html lang="tr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Birisi Sana Bir Hediye Bıraktı</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Lora:ital@0;1&family=Playfair+Display:ital,wght@0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root{--bd:#791F2B;--rd:#B32635;--dk:#5C1722;--gd:#C9A45C;--lg:#E6CB91;--cr:#F5E8D2;--gr:#234D3C;--nv:#20233F;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#9a2a38,var(--bd) 55%,var(--dk));color:var(--cr);font:17px/1.5 Lora,Georgia,serif;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:10px;border:1px solid #C9A45C88;border-radius:14px;pointer-events:none;z-index:2}
+h1,h2{font-family:'Playfair Display',Georgia,serif;font-weight:600;margin:0;color:var(--lg);text-shadow:0 2px 0 #0004}
+h1{font-size:clamp(28px,7vw,52px);line-height:1.15;max-width:760px}
+.hand{font-family:Caveat,cursive}
+.sub{font-style:italic;color:var(--cr);opacity:.9;margin:8px 0 0}
+.scr{display:none;min-height:100vh;padding:34px 18px 56px;flex-direction:column;align-items:center;text-align:center;position:relative;z-index:1}
+.scr.on{display:flex;animation:fi .6s}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}}
+button{font:inherit;cursor:pointer}
+.btn{background:linear-gradient(var(--rd),#8e1d2b);color:var(--cr);border:2px solid var(--gd);border-radius:999px;padding:12px 26px;font:600 16px 'Playfair Display',serif;letter-spacing:.04em;box-shadow:0 4px 0 var(--dk),0 8px 18px #0005;transition:.2s}
+.btn:hover:not(:disabled){transform:translateY(-2px)}.btn:active:not(:disabled){transform:translateY(2px);box-shadow:0 1px 0 var(--dk)}
+.btn.alt{background:#0002;box-shadow:none;color:var(--lg)}.btn:disabled{opacity:.75;cursor:default}
+.lnk{color:var(--lg);background:none;border:0;text-decoration:underline;text-underline-offset:4px;font:italic 15px Lora,serif}
+:focus-visible{outline:3px solid var(--lg);outline-offset:3px}
+.row{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin:14px 0}
+.cnt{font-style:italic;margin:6px 0;color:var(--lg)}
+#snow i{position:fixed;top:-20px;color:#fff;animation:fall linear infinite;pointer-events:none;z-index:0;font-style:normal}
+@keyframes fall{to{transform:translate(30px,108vh) rotate(180deg)}}
+/* welcome */
+#w{justify-content:center}
+#w h1{font-size:clamp(34px,9vw,68px)}
+#env{width:min(64vw,230px);margin:0 0 10px;filter:drop-shadow(0 12px 14px #0006);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-1.5deg)}}
+#env .fl{transform-box:fill-box;transform-origin:50% 0;transition:transform .6s}
+#env.open{animation:none;transform:scale(1.15);transition:.9s;opacity:.0}
+#env.open .fl{transform:scaleY(-1)}
+#w p{max-width:420px}
+#nin{width:min(86vw,360px);padding:13px 18px;margin:8px 0;border:2px solid var(--gd);border-radius:999px;background:var(--cr);color:var(--dk);font:18px Lora,serif;text-align:center}
+#err{min-height:24px;color:var(--lg);font-style:italic;margin:0}
+/* calendar */
+.cal{--W:min(100vw - 48px,760px);--c:4;--g:8px;--cell:calc((var(--W) - (var(--c) - 1)*var(--g))/var(--c));width:var(--W);display:grid;grid-template-columns:repeat(var(--c),1fr);grid-auto-rows:var(--cell);gap:var(--g);grid-auto-flow:dense;margin:24px 0 14px}
+@media(min-width:640px){.cal{--c:6;--g:12px}}
+.door{position:relative;display:grid;place-items:center;padding:0;overflow:hidden;border:2px solid var(--gd);border-radius:10px;background:var(--bg,var(--rd));color:var(--cr);font:600 clamp(22px,5.4vw,32px) 'Playfair Display',serif;box-shadow:inset 0 0 0 4px #0002,inset 0 0 0 5px #C9A45C88,0 5px 0 #0004,0 10px 16px #0004;transition:transform .25s}
+.door:nth-child(4n+1){--bg:var(--rd)}.door:nth-child(4n+2){--bg:var(--bd)}.door:nth-child(4n+3){--bg:var(--gr)}.door:nth-child(4n){--bg:var(--nv)}
+.door::after{content:"✦";position:absolute;right:9px;bottom:4px;font-size:12px;color:var(--lg);opacity:.85}
+.door:nth-child(3n+1)::after{content:"❄"}.door:nth-child(3n+2)::after{content:"♡"}
+.door.b{grid-area:span 2/span 2;font-size:clamp(40px,11vw,70px);border-radius:18px 18px 46px 18px}
+.door.m{grid-column:span 2;border-radius:46px 46px 10px 10px}
+.door:hover{transform:translateY(-4px) rotate(-1deg)}.door:active{transform:scale(.95)}
+.door.o{background:var(--cr);color:var(--dk)}
+.door.o b{position:absolute;top:6px;left:11px;font-size:.5em}
+.door.o::after{color:var(--gd)}
+.mini{height:62%;width:auto}
+.door.a::before{content:"★";position:absolute;top:5px;right:8px;color:var(--gd);font-size:15px}
+.dec{display:grid;place-items:center;border:1.5px dashed #C9A45C99;border-radius:50%;color:var(--gd);font-size:26px;opacity:.8}
+/* gift */
+.stage{position:relative;width:min(78vw,300px);height:min(78vw,300px);margin:6px 0}
+.item{position:absolute;left:50%;top:50%;width:min(62vw,230px);transform:translate(-50%,-50%);animation:pop .8s .9s both;filter:drop-shadow(0 10px 12px #0006)}
+.item svg{width:100%;display:block}
+@keyframes pop{from{transform:translate(-50%,-50%) scale(.1) rotate(-20deg);opacity:0}70%{transform:translate(-50%,-50%) scale(1.12)}}
+.item.sw{animation:sw .8s}
+@keyframes sw{from{transform:translate(-50%,-50%) scale(.5) rotate(-12deg)}60%{transform:translate(-50%,-50%) scale(1.12)}}
+.gbox{position:absolute;left:50%;top:50%;width:min(52vw,170px);transform:translate(-50%,-45%);animation:bx .5s 1.3s forwards}
+@keyframes bx{to{opacity:0}}
+.lid{transform-box:fill-box;transform-origin:center;animation:lid .6s .5s forwards}
+@keyframes lid{to{transform:translateY(-70px) rotate(-22deg);opacity:0}}
+.sp{position:absolute;left:50%;top:50%;color:var(--lg);opacity:0;animation:spk .9s 1s forwards;font-style:normal}
+.sp::after{content:"✦"}
+@keyframes spk{from{opacity:1;transform:rotate(var(--a)) translateY(0)}to{opacity:0;transform:rotate(var(--a)) translateY(-130px) scale(.3)}}
+.still *{animation:none!important}.still .gbox,.still .sp{display:none}
+.stage:not(.still)~.card{animation:up .6s 1.5s both}.stage:not(.still)~.act{animation:up .6s 1.8s both}
+@keyframes up{from{opacity:0;transform:translateY(24px)}}
+.card{width:min(92vw,440px);margin:6px 0 14px;padding:22px 24px 18px;text-align:left;color:#4a2326;border:3px double var(--gd);border-radius:6px;box-shadow:0 12px 24px #0005;transform:rotate(-1deg);background:repeating-linear-gradient(0deg,#0000 0 29px,#C9A45C33 29px 30px),var(--cr)}
+.card .to{font-size:32px;line-height:1.1}.card .msg{font-size:18px;margin:8px 0 10px}.card .sig{font-size:28px;text-align:right;color:var(--rd)}
+/* tree */
+.tw{width:min(92vw,420px);margin:14px 0 4px}.tw svg{width:100%;display:block;filter:drop-shadow(0 14px 16px #0006)}
+.lt{animation:tw 2.4s ease-in-out infinite}.lt:nth-child(odd){animation-delay:-1.2s}
+@keyframes tw{50%{opacity:.35}}
+.in{transform-box:fill-box;transform-origin:center}.in.drop{animation:drop .9s cubic-bezier(.3,1.5,.5,1)}
+@keyframes drop{from{transform:translateY(-80px) scale(.2);opacity:0}}
+.hl{display:none;stroke:#E6CB91;stroke-width:1.5;stroke-dasharray:3 3}.sel .hl{display:block}
+.edit .orn{cursor:grab}.edit svg{touch-action:none}
+#g h2{font-size:clamp(21px,5.4vw,32px);line-height:1.3;max-width:640px;text-wrap:balance}
+.tn{font-size:clamp(26px,6vw,36px)}.empty{max-width:340px;font-style:italic}
+#msg{min-height:26px;color:var(--lg);font-style:italic}
+.dlg{position:fixed;inset:0;background:#000a;display:grid;place-items:center;z-index:9;padding:20px}
+.dlg div{background:var(--cr);color:var(--dk);border:3px double var(--gd);border-radius:10px;padding:24px;max-width:380px}
+.izin{position:fixed;left:16px;right:16px;bottom:16px;z-index:8;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;padding:14px;background:var(--dk);border:2px solid var(--gd);border-radius:14px;font-size:14px}
+@media(prefers-reduced-motion:reduce){*,*::before{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}#snow{display:none}}
+</style></head><body>
+<div id="snow" aria-hidden="true"></div>
+<main>
+<section class="scr" id="w">
+<svg id="env" viewBox="0 0 200 150" role="img" aria-label="Mühürlü bir Noel zarfı"><rect x="10" y="30" width="180" height="110" rx="7" fill="#F5E8D2" stroke="#C9A45C" stroke-width="3"/><path d="M10 138 80 80M190 138 120 80" stroke="#C9A45C" stroke-width="2" fill="none"/><path class="fl" d="M10 34 100 100 190 34Z" fill="#E6CB91" stroke="#C9A45C" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="98" r="18" fill="#B32635" stroke="#C9A45C" stroke-width="3"/><path d="M100 86l3.5 8 8.5 1-6.4 5.8 1.8 8.4-7.4-4.3-7.4 4.3 1.8-8.4-6.4-5.8 8.5-1z" fill="#E6CB91"/><path d="M148 14l22 4-4 22-22-4z" fill="#F5E8D2" stroke="#C9A45C" stroke-width="2" transform="rotate(8 160 28)"/><text x="160" y="32" font-family="Caveat,cursive" font-size="15" fill="#B32635" text-anchor="middle" transform="rotate(8 160 28)">sana</text></svg>
+<h1>Birisi Sana Bir Hediye Bıraktı</h1>
+<p class="sub">26 küçük şey. Gülümsemek için 26 küçük sebep.</p>
+<p>Birisi senin için küçük bir Noel sürprizi hazırladı. Açmadan önce sana nasıl hitap etmemizi istediğini söyle.</p>
+<form id="wf" novalidate><input id="nin" maxlength="30" autocomplete="nickname" placeholder="Adın ya da takma adın..." aria-label="Adın ya da takma adın"><p id="err" role="alert"></p><button class="btn" type="submit">Noel Sürprizimi Aç</button></form>
+</section>
+<section class="scr" id="c"></section>
+<section class="scr" id="g"></section>
+<section class="scr" id="t"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),KEY='slyag.v2',NS='http://www.w3.org/2000/svg';
+const PAL={R:'#B32635',D:'#791F2B',K:'#5C1722',G:'#C9A45C',L:'#E6CB91',C:'#F5E8D2',N:'#234D3C',B:'#20233F',Y:'#F2C53D',O:'#EE8A2A',S:'#BFD9EA',H:'#9AA3AD',U:'#2D5DA8',V:'#5B8DD6'};
+const col=s=>s.replace(/@([A-Z])/g,(_,k)=>PAL[k]);
+const G=[
+["“Dağılma Diye” Ataşı", "Dağılan şeyleri bir arada tutabilmen için. Yeni yılda bütün meseleler de bir ataş kadar kolayca toparlansın."],
+["“Enerjin Düşerse” Pili", "Enerjin hiç tükenmesin, her günün taptaze başlasın. Yorulduğunda dinlenmek de ilerlemeye dahil, bunu unutma."],
+["“Yüzün Hep Gülsün” Mandalinası", "Bu mandalina bugün senin için gülümsüyor. Sana da bulaşırsa görevini tamamlamış sayacak."],
+["“İlk Adımı At” Çorabı", "Ertelediğin o şey için büyük bir sıçrama gerekmiyor. Sıcacık çoraplarla atılan küçük bir adım da sayılır."],
+["“İçini Isıtsın” Çayı", "Bir bardak çaylık mola ver kendine. Dertler bekleyebilir, çay soğumasın."],
+["“Ağzının Tadı Hiç Bozulmasın” Sakızı", "Günün tadı kaçarsa diye küçük bir yedek. Umarım yeni yılda ona pek ihtiyacın olmaz."],
+["“Hayatına Renk Katsın” Kalemi", "Her gün rengârenk olmak zorunda değil. Gri bir güne küçücük bir renk eklemek bazen yetiyor."],
+["“Dertlerini Silip Atsın” Silgisi", "Her derdi silemiyor, denendi. Ama hata yapmanın sorun olmadığını hatırlatmakta epey başarılı."],
+["“Keyfin Yerine Gelsin” Kahvesi", "Keyfin biraz geciktiyse beklerken bir kahve iç. Kokuyu alınca yolu bulacaktır."],
+["“Karanlık Günlerine Işık Olsun” Mumu", "Küçücük bir alev bile bir odanın havasını değiştirir. Senin küçük iyiliklerin de öyle."],
+["“Sırtın Yere Gelmesin” Yara Bandı", "Düşmemeni garanti edemem ama her seferinde yeniden kalkacak gücü bulmanı dilerim. Küçük yaralara bant bizden."],
+["“Kendini Unutma” Not Kâğıdı", "Yapılacaklar listene bir madde ekle: “Kendime iyi davranacağım.” Mümkünse en üste."],
+["“Şansın Hep Yaver Gitsin” Piyango Bileti", "İçinden ne çıkar bilinmez. Ama dileğim belli: bu yıl güzel sürprizler seni kolayca bulsun."],
+["“İçindeki Çocuğu Besle” Lolipopu", "İçindeki çocuk uzun zamandır çok uslu duruyor. Bir şekeri hak etti."],
+["“Güzel Rüyalar Getirsin” Göz Bandı", "Dünya sen uyurken de dönmeye devam eder, merak etme. Bu gece telefonu erken bırak ve güzelce dinlen."],
+["“Kötü Enerji Akıp Gitsin” Sabunu", "Üzerine yapışan kötü şeylerin enerjisini köpükle birlikte akıtabilmen için. Geriye hafiflik ve mis gibi bir koku kalsın."],
+["“Güzel Şeyler Yaz” Defteri", "İlk sayfaya gerçekleşmesini istediğin bir şey yaz. Küçük de olur, kocaman da. Defter yargılamıyor."],
+["“Ellerin Hiç Üşümesin” Eldiveni", "Soğuk günlerde ellerin sıcacık kalsın. İyilik yapmaya, sarılmaya ve güzel şeylere uzanmaya devam edebilsinler."],
+["“Hayatın Tadı Tuzu” Paketi", "Minicik bir paket ama yokluğu hemen anlaşılıyor. Senin de bulunduğun yere kattığın bir tat var."],
+["“Her Kapıyı Açsın” Anahtarlığı", "Bazı kapılar ilk denemede açılmaz. Dilerim doğru anahtarı bulacak sabrın da şansın da bol olsun."],
+["“Zamanını Güzelleştirsin” Ayracı", "Hayata da biraz mola verebiliriz. Sayfa kaybolmaz, merak etme. Dinlenince kaldığın yerden devam edersin."],
+["“Kendine Bir Bak” Cep Aynası", "Aynadaki kişi bu yıl çok şeyle uğraştı. Ona bugün güzel bir söz söyle."],
+["“Derle Toparla” Tokası", "Bugün kafana takacağın tek şey bu toka olsun."],
+["“Nazar Değmesin” Boncuğu", "Güzel haberlerin bol, nazarın uzak olsun. Boncuk nöbete başladı bile."],
+["“İçin Hafiflesin” Balonu", "Bugün biraz hafiflemene izin ver. Her şeyi aynı ciddiyetle taşımak zorunda değilsin."],
+["“İyi ki Varsın” Kupası", "Son kapıya geldin. Bu yıl kimsenin görmediği çabaların da oldu, biliyoruz ki kolay değildi. Kupanı her doldurduğunda hatırla: iyi ki varsın."]];
+const IC=[
+`<path d="M40 14v28c0 7-5 11-10 11s-10-4-10-11V16c0-5 3-8 7-8s7 3 7 8v24c0 3-2 4-4 4s-4-1-4-4V20" fill="none" stroke="@G" stroke-width="4.5" stroke-linecap="round"/><path d="M30 54c-6 4-10 2-8-2 3-3 6 0 8 2zM30 54c6 4 10 2 8-2-3-3-6 0-8 2z" fill="@R"/>`,
+`<rect x="27" y="5" width="10" height="7" rx="2" fill="@H"/><rect x="19" y="11" width="26" height="48" rx="5" fill="@N" stroke="@G" stroke-width="2.5"/><rect x="19" y="11" width="26" height="12" rx="5" fill="@G"/><path d="M35 27 25 42h7l-3 12 11-17h-7z" fill="@Y"/>`,
+`<circle cx="32" cy="36" r="23" fill="@O" stroke="#C96A12" stroke-width="2"/><path d="M32 14q0-7 3-9" stroke="@N" stroke-width="3" fill="none"/><path d="M34 13c4-9 13-9 17-5-4 7-11 9-17 5z" fill="#3E8E5A"/><circle cx="24" cy="32" r="3" fill="@K"/><circle cx="40" cy="32" r="3" fill="@K"/><path d="M21 41q11 14 22 0" fill="none" stroke="@K" stroke-width="3" stroke-linecap="round"/>`,
+`<path d="M22 8h20v26l12 8c4 3 3 10-3 12l-6 2c-5 1-9-1-13-5l-10-9z" fill="@R" stroke="@D" stroke-width="2.5" stroke-linejoin="round"/><rect x="20" y="8" width="24" height="9" fill="@C"/><path d="M22 24h20M26 31h16" stroke="@N" stroke-width="3"/>`,
+`<path d="M12 30h32v12c0 9-7 15-16 15s-16-6-16-15z" fill="@C" stroke="@G" stroke-width="2.5"/><path d="M44 34h4c7 0 7 13-2 13h-3" fill="none" stroke="@G" stroke-width="3.5"/><path d="M24 31 38 15h12" fill="none" stroke="@H" stroke-width="1.5"/><rect x="46" y="14" width="11" height="13" rx="2" fill="@N"/><path d="M21 22q-5-6 0-12M30 20q-4-5 0-10" fill="none" stroke="@S" stroke-width="2.5" stroke-linecap="round"/>`,
+`<g transform="rotate(-14 32 32)"><rect x="12" y="24" width="40" height="30" rx="4" fill="#3E8E5A" stroke="@N" stroke-width="2.5"/><rect x="19" y="9" width="8" height="22" rx="2" fill="@C" stroke="@H"/><rect x="30" y="13" width="8" height="18" rx="2" fill="@S" stroke="@H"/><rect x="12" y="31" width="40" height="13" fill="@C"/><path d="M24 38q8-8 16 0-8 8-16 0z" fill="#3E8E5A"/></g>`,
+`<g transform="rotate(40 32 32)"><rect x="25" y="8" width="14" height="38" rx="4" fill="@U" stroke="@B" stroke-width="2"/><path d="M25 18h14" stroke="@C" stroke-width="4"/><path d="M39 10h4v18" fill="none" stroke="@G" stroke-width="3"/><path d="M26 46h12l-4 11h-4z" fill="@H"/><circle cx="32" cy="59" r="2" fill="@R"/></g><path d="M7 54q6-8 11 0t11 0" fill="none" stroke="@O" stroke-width="3" stroke-linecap="round"/>`,
+`<g transform="rotate(-18 32 32)"><rect x="8" y="21" width="48" height="25" rx="6" fill="#EE8FA0" stroke="@D" stroke-width="2.5"/><rect x="27" y="21" width="29" height="25" rx="4" fill="@U" stroke="@B" stroke-width="2"/><path d="M33 29h17M33 37h17" stroke="@C" stroke-width="2.5"/></g><path d="M9 52h5M18 57h4M8 60h3" stroke="#EE8FA0" stroke-width="3" stroke-linecap="round"/>`,
+`<ellipse cx="31" cy="53" rx="26" ry="7" fill="@C" stroke="@G" stroke-width="2"/><path d="M15 27h32l-4 23q-12 6-24 0z" fill="@R" stroke="@D" stroke-width="2.5" stroke-linejoin="round"/><path d="M46 32c11-1 9 14-3 13" fill="none" stroke="@R" stroke-width="4"/><ellipse cx="31" cy="27" rx="16" ry="4.5" fill="#6B3A22" stroke="@G" stroke-width="2"/><path d="M25 18q-5-5 0-11M37 18q-5-5 0-11" fill="none" stroke="@L" stroke-width="2.5" stroke-linecap="round"/>`,
+`<rect x="23" y="26" width="18" height="30" rx="2" fill="@C" stroke="@G" stroke-width="2"/><circle cx="32" cy="38" r="4" fill="@R"/><path d="M32 8c6 7 6 12 0 15-6-3-6-8 0-15z" fill="@G"/><path d="M32 14c3 4 3 6 0 8-3-2-3-4 0-8z" fill="@L"/>`,
+`<g transform="rotate(-35 32 32)"><rect x="6" y="21" width="52" height="22" rx="11" fill="@C" stroke="@G" stroke-width="2.5"/><rect x="22" y="21" width="20" height="22" fill="@L"/><path d="M28 29h1m3 0h1m3 0h1m-8 6h1m3 0h1m3 0h1" stroke="@G" stroke-width="2.5" stroke-linecap="round"/></g>`,
+`<rect x="10" y="14" width="34" height="34" fill="@L" transform="rotate(-8 27 31)"/><g transform="rotate(6 37 37)"><rect x="20" y="20" width="34" height="34" fill="@C" stroke="@G" stroke-width="1.5"/><path d="M27 33h20M27 40h14" stroke="@R" stroke-width="2.5" stroke-linecap="round"/></g>`,
+`<g transform="rotate(-10 32 32)"><path d="M4 16h56v10a6 6 0 0 0 0 12v10H4V38a6 6 0 0 0 0-12z" fill="@C" stroke="@R" stroke-width="2.5" stroke-linejoin="round"/><path d="M5.500 17.500h38v29h-38z" fill="@R"/><path d="M45 19v27" stroke="@R" stroke-width="2" stroke-dasharray="3 3"/><text x="25" y="29" font-family="sans-serif" font-size="7.5" font-weight="700" text-anchor="middle" fill="@C">PİYANGO</text><text x="25" y="42" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="@Y">31·12</text><path d="M52 27l1.800 3.800 4 .5-3 2.800.8 4-3.600-2-3.600 2 .8-4-3-2.800 4-.5z" fill="@G"/></g>`,
+`<path d="M38 38 54 58" stroke="@C" stroke-width="5" stroke-linecap="round"/><circle cx="27" cy="26" r="21" fill="@R" stroke="@G" stroke-width="2.5"/><path d="M27 26q5 0 4 5-3 6-10 2-6-7 1-13 10-7 17 3 5 12-7 18" fill="none" stroke="@C" stroke-width="4" stroke-linecap="round"/>`,
+`<path d="M8 28Q4 18 14 19M56 28q4-10-6-9" fill="none" stroke="@G" stroke-width="3"/><path d="M8 28c0-12 14-13 24-7 10-6 24-5 24 7 0 18-16 20-21 8q-3-5-6 0C24 48 8 46 8 28z" fill="@B" stroke="@G" stroke-width="2.5"/><path d="M15 30q6 6 12 0M37 30q6 6 12 0M17 33l-2 4M21 34v4M47 33l2 4M43 34v4" fill="none" stroke="@C" stroke-width="2" stroke-linecap="round"/>`,
+`<rect x="10" y="26" width="38" height="24" rx="9" fill="@S" stroke="@G" stroke-width="2.5"/><rect x="26" y="26" width="6" height="24" fill="@R"/><circle cx="48" cy="20" r="7" fill="none" stroke="@L" stroke-width="2.5"/><circle cx="38" cy="12" r="4" fill="none" stroke="@L" stroke-width="2.5"/><circle cx="53" cy="34" r="3" fill="none" stroke="@L" stroke-width="2"/>`,
+`<rect x="14" y="8" width="36" height="48" rx="3" fill="@R" stroke="@D" stroke-width="2.5"/><rect x="14" y="8" width="7" height="48" fill="@D"/><rect x="44" y="8" width="3" height="48" fill="@G"/><rect x="27" y="18" width="14" height="12" rx="2" fill="@C"/><circle cx="34" cy="42" r="3.5" fill="@G"/>`,
+`<g stroke="@D" stroke-width="2.5" stroke-linejoin="round"><path d="M19 46V15c0-9 24-9 24 0v14c3-9 15-9 13 1-1 8-8 13-13 16z" fill="@R"/><rect x="16" y="45" width="30" height="14" rx="4" fill="@C"/></g><path d="M23 49v7M29 49v7M35 49v7M41 49v7" stroke="@G" stroke-width="2"/><path d="M31 19v16M23 27h16M25 21l12 12M37 21 25 33" stroke="@C" stroke-width="2" stroke-linecap="round"/>`,
+`<path d="M15 9l4 3 4-3 5 3 4-3 5 3 4-3 4 3 4-3v46l-4-3-4 3-4-3-5 3-4-3-5 3-4-3-4 3z" fill="@C" stroke="@H" stroke-width="2.5" stroke-linejoin="round"/><text x="32" y="30" font-family="sans-serif" font-size="11" font-weight="700" text-anchor="middle" fill="@U">TUZ</text><path d="M25 38h14l-2 11H27z" fill="@S" stroke="@U" stroke-width="2"/><path d="M26 38q6-7 12 0" fill="@H"/>`,
+`<circle cx="32" cy="12" r="8" fill="none" stroke="@H" stroke-width="3.5"/><path d="M32 20v8" stroke="@H" stroke-width="3" stroke-dasharray="3 2"/><path d="M15 25l11 6h12l11-6v21c0 8-8 14-17 14s-17-6-17-14z" fill="@O" stroke="@D" stroke-width="2.5" stroke-linejoin="round"/><circle cx="25" cy="41" r="2.8" fill="@K"/><circle cx="39" cy="41" r="2.8" fill="@K"/><path d="M29 47l3 3 3-3M11 46h10M11 52l10-2M53 46H43M53 52l-10-2" fill="none" stroke="@K" stroke-width="1.8" stroke-linecap="round"/>`,
+`<path d="M18 6h28v52L32 46 18 58z" fill="@R" stroke="@D" stroke-width="2.5" stroke-linejoin="round"/><path d="M32 14l3 6.5 7 .8-5.2 4.8 1.5 7L32 29.5l-6.3 3.6 1.5-7-5.2-4.8 7-.8z" fill="@G"/>`,
+`<path d="M28 43h8l2 15q-6 5-12 0z" fill="@R" stroke="@D" stroke-width="2" stroke-linejoin="round"/><ellipse cx="32" cy="25" rx="20" ry="22" fill="@G"/><ellipse cx="32" cy="25" rx="15" ry="17" fill="@S" stroke="@L" stroke-width="2"/><path d="M22 27 34 13M26 33 40 17" stroke="#fff" stroke-width="3.5" stroke-linecap="round"/><circle cx="32" cy="45" r="4" fill="@L"/>`,
+`<path d="M32 32 8 18v28zM32 32l24-14v28z" fill="@R" stroke="@D" stroke-width="2" stroke-linejoin="round"/><rect x="25" y="25" width="14" height="14" rx="5" fill="@G"/>`,
+`<circle cx="32" cy="32" r="24" fill="@U" stroke="@G" stroke-width="3"/><circle cx="32" cy="32" r="16" fill="@C"/><circle cx="32" cy="32" r="9" fill="@V"/><circle cx="32" cy="32" r="4.5" fill="@B"/>`,
+`<ellipse cx="32" cy="26" rx="17" ry="20" fill="@R" stroke="@D" stroke-width="2.5"/><path d="M32 46l-4 5h8z" fill="@D"/><path d="M32 51c-5 4 5 6 0 12" fill="none" stroke="@G" stroke-width="2"/><path d="M22 18q2-6 8-8" stroke="@C" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>`,
+`<path d="M44 24h5c11 0 11 22-4 22" fill="none" stroke="@G" stroke-width="5"/><path d="M10 15h36v34q0 9-9 9H19q-9 0-9-9z" fill="@C" stroke="@G" stroke-width="3"/><path d="M28 48C10 36 18 21 28 30c10-9 18 6 0 18z" fill="@R"/>`];
+const GB=col(`<svg class="gbox" viewBox="0 0 120 100" aria-hidden="true"><rect x="14" y="42" width="92" height="54" rx="4" fill="@R"/><rect x="54" y="42" width="12" height="54" fill="@G"/><g class="lid"><rect x="8" y="26" width="104" height="19" rx="4" fill="@D"/><rect x="54" y="26" width="12" height="19" fill="@G"/><path d="M60 26C42 4 28 14 44 26zM60 26C78 4 92 14 76 26z" fill="@G"/></g></svg>`);
+const svgi=i=>col(`<svg viewBox="0 0 64 64" role="img" aria-label="${G[i][0]}">${IC[i]}</svg>`);
+const orn=i=>col(`<circle cx="32" cy="38" r="29" fill="@C" stroke="@G" stroke-width="3"/><circle cx="32" cy="38" r="24" fill="none" stroke="@R" stroke-width="1.5" stroke-dasharray="2 3"/><g transform="translate(9 15) scale(.72)">${IC[i]}</g><circle cx="32" cy="5" r="4" fill="none" stroke="@G" stroke-width="2.5"/><path d="M32 12 23 6v11zM32 12l9-6v11z" fill="@R"/>`);
+/* analitik: GA_ID alanına "G-XXXXXXXXXX" yaz. Boşken Google Analytics hiç yüklenmez. İsim asla gönderilmez. */
+const GA_ID='G-YBGV5ZBJHD';
+function gaStart(){const t=document.createElement('script');t.async=true;t.src='https://www.googletagmanager.com/gtag/js?id='+GA_ID;document.head.append(t);window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag('js',new Date());gtag('config',GA_ID)}
+function track(ad,p){if(window.gtag)gtag('event',ad,p||{})}
+if(GA_ID)gaStart();
+/* state */
+const def=()=>({user:{name:'',createdAt:''},calendar:{openedGifts:[],addedToTree:[]},tree:{ornaments:[]},settings:{language:'tr',version:1}});
+function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.user&&d.calendar&&d.tree&&Array.isArray(d.tree.ornaments)&&Array.isArray(d.calendar.openedGifts))return d}catch(e){}return def()}
+function store(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let S=load(),mode='view',sel=null,fresh=null,drag=null;
+const go=h=>{location.hash=h};
+/* tree geometry */
+const SL=[];[1,2,3,4,5,5,6].forEach((n,k)=>{const y=78+k*38,s=(y-36)*.3;for(let i=0;i<n;i++)SL.push([n>1?150+s*(2*i/(n-1)-1):150,y])});
+function place(){for(let k=0;k<26;k++){const [X,Y]=SL[(k*5)%26];if(!S.tree.ornaments.some(o=>Math.hypot(o.x*3-X,o.y*3.8-Y)<22))return[+(X/3).toFixed(1),+(Y/3.8).toFixed(1)]}return[50,60]}
+function treeSVG(ex){
+ let s=`<svg xmlns="${NS}" viewBox="0 0 300 380"${ex?' width="1050" height="1330"':' id="tsvg" role="img" aria-label="Noel ağacın"'}><defs><radialGradient id="gl"><stop offset="0" stop-color="#E6CB91" stop-opacity=".9"/><stop offset="1" stop-color="#E6CB91" stop-opacity="0"/></radialGradient></defs><rect x="134" y="334" width="32" height="34" rx="3" fill="@K"/>`;
+ [['M150 140 10 346Q150 366 290 346Z','#234D3C'],['M150 90 38 256Q150 274 262 256Z','#2a5c45'],['M150 38 72 166Q150 180 228 166Z','#32684f']].forEach(([d,f])=>s+=`<path d="${d}" fill="${f}" stroke="@G" stroke-width="1.5" stroke-opacity=".55"/>`);
+ [[132,52],[210,78],[300,105]].forEach(([y,h])=>{const x1=150-h,x2=150+h;s+=`<path d="M${x1} ${y}Q150 ${y+26} ${x2} ${y}" fill="none" stroke="@G" stroke-width="1.2" opacity=".8"/>`;for(let i=0;i<=8;i++){const t=i/8,a=(1-t)*(1-t),b=2*(1-t)*t,c=t*t;s+=`<circle class="lt" cx="${(a*x1+b*150+c*x2).toFixed(1)}" cy="${(a*y+b*(y+26)+c*y).toFixed(1)}" r="2.6" fill="@L"/>`}});
+ s+=`<circle cx="150" cy="32" r="30" fill="url(#gl)"/><path d="M150 12l6.5 13.5 14.5 1.8-10.6 9.8 2.8 14.4L150 44l-13.2 7.5 2.8-14.4L129 27.3l14.5-1.8z" fill="@G" stroke="@L" stroke-width="2" stroke-linejoin="round"/>`;
+ S.tree.ornaments.forEach(o=>{s+=`<g class="orn${!ex&&sel===o.giftId?' sel':''}" data-id="${o.giftId}" transform="translate(${o.x*3} ${o.y*3.8})"><g class="in${!ex&&fresh===o.giftId?' drop':''}"><g transform="scale(.5) translate(-32 -38)">${orn(o.giftId-1)}</g></g><circle r="19" class="hl"/></g>`});
+ return col(s+'</svg>')}
+/* screens */
+const ORD=[13,2,21,6,18,0,24,10,4,15,25,8,1,19,11,22,5,16,9,3,20,14,7,23,12,17];
+function cal(){
+ const o=S.calendar.openedGifts,a=S.calendar.addedToTree,B=[0,7,16,25],M=[3,5,9,12,14,19,21,23];let h='';
+ ORD.forEach((i,idx)=>{const g=G[i],n=i+1,op=o.includes(n),ad=a.includes(n);
+  h+=`<button class="door${B.includes(idx)?' b':M.includes(idx)?' m':''}${op?' o':''}${ad?' a':''}" onclick="go('gift-${n}')" aria-label="${n} numara: ${op?g[0]+(ad?', ağacında':', açıldı'):'henüz açılmadı'}"><b>${n}</b>${op?`<svg class="mini" viewBox="0 0 64 64" aria-hidden="true">${col(IC[i])}</svg>`:''}</button>`;
+  if(idx==6||idx==18)h+='<div class="dec" aria-hidden="true">❄</div>'});
+ $('#c').innerHTML=`<h1><span id="nm"></span>, Bu Noel Takvimi Sadece Senin İçin!</h1><p class="sub">26 küçük şey. Gülümsemek için 26 küçük sebep.</p><div class="cal">${h}</div><p class="cnt">Keşfedilen hediyeler: ${o.length} / 26</p><div class="row"><button class="btn" onclick="go('tree')">Noel Ağacım</button></div><div class="row"><button class="lnk" onclick="go('welcome')">İsmi değiştir</button><button class="lnk" onclick="ask()">Baştan başla</button></div>`;
+ $('#c #nm').textContent=S.user.name}
+function gift(n){
+ const i=n-1,g=G[i];if(!g)return go('calendar');
+ const seen=S.calendar.openedGifts.includes(n),ad=S.calendar.addedToTree.includes(n);
+ if(!seen){S.calendar.openedGifts.push(n);store();track('hediye_acildi',{hediye_no:n})}
+ $('#g').innerHTML=`<p class="cnt">#${n}</p><h2>${g[0]}</h2><div class="stage${seen?' still':''}"><div class="item" id="it">${svgi(i)}</div>${GB}${[...Array(8)].map((_,k)=>`<i class="sp" style="--a:${k*45}deg"></i>`).join('')}</div><div class="card"><div class="hand to">Sevgili <span id="nm"></span>,</div><p class="msg" id="gm"></p></div><div class="act"><button class="btn" id="add"${ad?' disabled':''}>${ad?'Noel Ağacıma Eklendi':'Noel Ağacıma Ekle'}</button><div class="row"><button class="btn alt" onclick="go('calendar')">Takvime Dön</button><button class="btn alt" onclick="go('tree')">Ağacımı Gör</button></div></div>`;
+ $('#g #nm').textContent=S.user.name;$('#gm').textContent=g[1];
+ $('#add').onclick=e=>{const b=e.currentTarget;if(S.calendar.addedToTree.includes(n))return;const[x,y]=place();S.calendar.addedToTree.push(n);S.tree.ornaments.push({giftId:n,x,y,scale:1,rotation:0});fresh=n;store();track('agaca_eklendi',{hediye_no:n});
+  const it=$('#it');it.innerHTML=`<svg viewBox="0 0 64 70" role="img" aria-label="${g[0]} süsü">${orn(i)}</svg>`;it.classList.add('sw');b.disabled=true;b.textContent='Noel Ağacıma Eklendi ✓'}}
+function tree(){
+ const n=S.tree.ornaments.length;
+ $('#t').innerHTML=`<h1>Noel Ağacım</h1><p class="sub">Küçük hediyeler ve biraz Noel sihriyle yapıldı.</p><div class="tw ${mode}">${treeSVG()}</div><h2 class="tn" id="tn"></h2><p class="cnt">Ağacında ${n} küçük hediye var.</p>${n?'':`<p class="empty">Ağacın biraz sihir bekliyor. Bir hediye aç ve buraya ekle!</p><button class="btn" onclick="go('calendar')">Takvimi Keşfet</button>`}<div id="ctl" class="row"></div><div class="row">${n?`<button class="btn alt" id="ed">${mode==='edit'?'Düzenlemeyi Bitir':'Düzenleme Modu'}</button>`:''}<button class="btn" id="sv">Noel Ağacımı Kaydet</button><button class="btn alt" onclick="go('calendar')">Takvime Dön</button></div><p id="msg" role="status"></p>`;
+ $('#tn').textContent=`${S.user.name} için Noel Ağacı`;fresh=null;ctl();
+ if($('#ed'))$('#ed').onclick=()=>{mode=mode==='edit'?'view':'edit';sel=null;tree()};
+ $('#sv').onclick=e=>exportPng(e.currentTarget);
+ const sv=$('#tsvg');
+ sv.onpointerdown=e=>{if(mode!=='edit')return;const g=e.target.closest('.orn');if(!g)return;sel=+g.dataset.id;drag=g;sv.setPointerCapture(e.pointerId);sv.querySelectorAll('.orn').forEach(x=>x.classList.toggle('sel',x===g));ctl();e.preventDefault()};
+ sv.onpointermove=e=>{if(!drag)return;const p=sv.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(sv.getScreenCTM().inverse()),Y=Math.min(330,Math.max(74,q.y)),hw=Math.max(10,(Y-36)*.31),X=Math.min(150+hw,Math.max(150-hw,q.x));drag.setAttribute('transform',`translate(${X} ${Y})`);drag._p=[X,Y]};
+ sv.onpointerup=()=>{if(drag&&drag._p){const o=S.tree.ornaments.find(o=>o.giftId===sel);o.x=+(drag._p[0]/3).toFixed(1);o.y=+(drag._p[1]/3.8).toFixed(1);store()}drag=null}}
+function ctl(){const c=$('#ctl');if(!c)return;c.innerHTML=mode==='edit'?(sel?`<button class="btn alt" onclick="rm()">${G[sel-1][0]} süsünü çıkar</button>`:'<span class="cnt">Bir süsü taşımak için sürükle, çıkarmak için dokun ve seç.</span>'):''}
+function rm(){S.tree.ornaments=S.tree.ornaments.filter(o=>o.giftId!==sel);S.calendar.addedToTree=S.calendar.addedToTree.filter(x=>x!==sel);sel=null;store();tree()}
+/* export */
+const img=u=>new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=u});
+async function exportPng(b){
+ const t=b.textContent,m=$('#msg');b.disabled=true;b.textContent='Paketleniyor…';m.textContent='';
+ try{
+  await Promise.all([document.fonts.load('600 64px "Playfair Display"','ÇĞİÖŞÜçğıöşü'),document.fonts.load('italic 32px Lora','ÇĞİÖŞÜçğıöşü'),document.fonts.load('600 48px Caveat','ÇĞİÖŞÜçğıöşü')]);await document.fonts.ready;
+  const W=1080,H=1350,c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');
+  const gr=x.createRadialGradient(540,520,80,540,700,1000);gr.addColorStop(0,'#9a2a38');gr.addColorStop(1,'#5C1722');x.fillStyle=gr;x.fillRect(0,0,W,H);
+  x.strokeStyle='#C9A45C';x.lineWidth=6;x.strokeRect(36,36,W-72,H-72);x.lineWidth=2;x.strokeRect(58,58,W-116,H-116);
+  x.fillStyle='rgba(255,255,255,.55)';for(let i=0;i<80;i++){x.beginPath();x.arc(80+(i*397)%920,80+(i*613)%1190,1.5+i%3,0,7);x.fill()}
+  x.textAlign='center';x.fillStyle='#E6CB91';x.font='600 38px "Playfair Display",Georgia,serif';x.fillText('✦  Birisi Sana Bir Hediye Bıraktı  ✦',540,138);
+  x.drawImage(await img('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(treeSVG(true))),215,185,650,822);
+  let fs=70,tx=`${S.user.name} için Noel Ağacı`;x.font=`600 ${fs}px "Playfair Display",Georgia,serif`;while(x.measureText(tx).width>880&&fs>32){fs-=2;x.font=`600 ${fs}px "Playfair Display",Georgia,serif`}
+  x.fillText(tx,540,1100);x.fillStyle='#F5E8D2';x.font='italic 32px Lora,Georgia,serif';x.fillText('26 küçük şey. Gülümsemek için 26 küçük sebep.',540,1160);
+  x.font='italic 26px Lora,Georgia,serif';x.fillStyle='#E6CB91';x.fillText('Biraz Noel sihriyle yapıldı.',540,1204);
+  const blob=await new Promise((r,j)=>c.toBlob(v=>v?r(v):j(),'image/png')),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='noel-agacim.png';document.body.append(a);a.click();a.remove();
+  m.textContent='Küçük Noel hatıran hazır!';track('agac_kaydedildi')}
+ catch(e){m.textContent="Eyvah! Ağacın kaydedilemedi. Lütfen tekrar dene."}
+ b.disabled=false;b.textContent=t}
+/* reset dialog */
+function ask(){const d=document.createElement('div');d.className='dlg';d.innerHTML=`<div role="alertdialog"><p>Emin misin? Bu işlem adını, açtığın hediyeleri ve Noel ağacını bu tarayıcıdan siler.</p><div class="row" style="background:none;border:0;padding:0"><button class="btn" id="yes">Evet, baştan başla</button><button class="btn alt" id="no" style="color:var(--dk)">Vazgeç</button></div></div>`;document.body.append(d);$('#no').focus();$('#no').onclick=()=>d.remove();$('#yes').onclick=()=>{try{localStorage.removeItem(KEY)}catch(e){}S=def();mode='view';sel=null;d.remove();go('welcome');route()}}
+/* welcome + router */
+$('#wf').onsubmit=e=>{e.preventDefault();const v=$('#nin').value.trim().slice(0,30);if(!v){$('#err').textContent='Lütfen sana nasıl hitap edeceğimizi yaz.';return}
+ $('#err').textContent='';S.user.name=v;if(!S.user.createdAt)S.user.createdAt=new Date().toISOString().slice(0,10);store();track('isim_girildi',{ziyaretci_adi:v});
+ $('#env').classList.add('open');setTimeout(()=>{$('#env').classList.remove('open');go('calendar')},matchMedia('(prefers-reduced-motion:reduce)').matches?0:950)};
+function route(){
+ let h=location.hash.slice(1)||'calendar';if(!S.user.name)h='welcome';
+ const m=/^gift-(\d+)$/.exec(h),id=m?'g':h==='tree'?'t':h==='welcome'?'w':'c';
+ document.querySelectorAll('.scr').forEach(e=>e.classList.toggle('on',e.id===id));
+ if(id!=='t'){mode='view';sel=null}
+ if(id==='w')$('#nin').value=S.user.name;else if(id==='g')gift(+m[1]);else if(id==='t')tree();else cal();
+ scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+for(let i=0;i<(innerWidth<640?18:34);i++){const e=document.createElement('i');e.textContent='❄';e.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*13}px;animation-duration:${9+Math.random()*10}s;animation-delay:-${Math.random()*16}s;opacity:${.25+Math.random()*.5}`;$('#snow').append(e)}
+</script>
+<!-- Vercel Web Analytics: yalnızca Vercel üzerinde ve panelden etkinleştirilince çalışır -->
+<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body></html>
